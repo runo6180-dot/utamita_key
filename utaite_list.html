@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歌い手一覧</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/list.css">
+  <link rel="stylesheet" href="css/utaite_list.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <nav id="index-bar"></nav>
+
+  <div class="page-shell">
+    <div class="header-right">
+      <button class="search-trigger-btn" id="openSearchBtn">詳細設定</button>
+    </div>
+
+    <div class="title-area">
+      <button class="help-trigger-btn" id="openHelpBtn">
+        <i class="fa-regular fa-circle-question"></i>
+      </button>
+      <div class="page-title">歌い手一覧</div>
+    </div>
+    <div class="help-modal-overlay" id="helpModalOverlay">
+      <div class="help-modal" id="helpModal">
+        <div class="help-modal-header">
+          <h3 class="help-modal-title">使い方・注意事項</h3>
+          <button class="help-modal-close" id="closeHelpBtn">×</button>
+        </div>
+        <div class="help-modal-body">
+          <p>・動画情報がある人のみリストに表示しています。</p>
+          <p>・歌い手名をクリックすると、その歌い手さんの歌ってみた一覧ページへ進みます。</p>
+          <p>・数字は横動画の本数です(重複除く)。</p>
+          <p>・@～はYouTubeハンドルです。</p>
+          <p>・詳細設定からソロのみを表示したり、Aさん×Bさんのコラボを検索したりできます。</p>
+        </div>
+      </div>
+    </div>
+    <div id="loading" class="loading-msg">目次を読み込み中...</div>
+    <div id="list-content"></div>
+  </div>
+
+  <div class="search-modal-overlay" id="searchModalOverlay">
+    <div class="search-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">表示条件の設定</h3>
+        <button class="modal-close" id="closeSearchBtn">×</button>
+      </div>
+
+      <div class="mode-tab-bar">
+        <div class="mode-tab active" id="tabNormal">個人モード</div>
+        <div class="mode-tab" id="tabCollabo">複数人モード</div>
+      </div>
+
+      <div class="options-group active" id="groupNormal">
+        <label class="option-label"><input type="radio" name="normalSubMode" value="all" checked><span>すべて
+            (初期設定)</span></label>
+        <label class="option-label"><input type="radio" name="normalSubMode" value="only"><span>ソロのみ</span></label>
+        <label class="option-label"><input type="radio" name="normalSubMode" value="collabo"><span>コラボのみ</span></label>
+      </div>
+
+      <div class="options-group" id="groupCollabo">
+        <label class="option-label"><input type="radio" name="collaboSubMode" value="all" checked><span>すべて
+            (他の人含む)</span></label>
+        <label class="option-label"><input type="radio" name="collaboSubMode" value="only"><span>選択した人のみ</span></label>
+        <p id="collaboCountLabel">
+          リストから選択してください (0人選択中)</p>
+      </div>
+
+      <button class="search-submit-btn" id="submitSearchBtn">条件を確定して閉じる</button>
+    </div>
+  </div>
+
+  <div class="collabo-sticky-bar" id="collaboStickyBar">
+    <div class="sticky-bar-content">
+      <span class="sticky-selected-text" id="stickySelectedText">選択中: なし</span>
+      <button class="sticky-submit-btn" id="stickySubmitBtn" disabled>決定！</button>
+    </div>
+  </div>
+
+  <script src="js/menu.js"></script>
+  <script src="js/utaite_list.js"></script>
+</body>
+
+</html>

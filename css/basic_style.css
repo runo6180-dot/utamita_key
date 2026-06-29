@@ -1,0 +1,290 @@
+/* --- 検索入力エリア --- */
+.input-box {
+  margin-bottom: 20px;
+}
+
+.search-field {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+}
+
+.search-field:focus {
+  border-color: #4a90e2;
+}
+
+.search-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 17px;
+  margin-top: 12px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-btn:hover {
+  background-color: #3b7ac4;
+}
+
+/* --- 名前ボックス --- */
+.channel-name-box {
+  margin-top: 16px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.channel-label {
+  font-size: 14px;
+  color: #7a7a7a;
+  font-weight: 700;
+  display: block;
+}
+
+.channel-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0;
+}
+
+/* --- 操作エリア --- */
+.filter-section {
+  margin-bottom: 12px;
+}
+
+.filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 45px;
+}
+
+.video-type-box {
+  display: flex;
+  gap: 24px;
+}
+
+.video-type-box label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.video-type-box input[type="radio"] {
+  margin: 0 8px 0 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+#sortSelect {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+  color: #333;
+  outline: none;
+}
+
+/* --- 結果テーブル --- */
+.card-block {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  margin-top: 10px;
+  animation: fadeIn 0.25s ease-out;
+  position: relative;
+}
+
+.table-head {
+  display: flex;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 8px;
+  color: #7a7a7a;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.table-row {
+  display: flex;
+  padding: 12px 0;
+  border-bottom: 1px solid #efefef;
+  align-items: center;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.table-row:last-child {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.table-row:hover {
+  background: #fafafa;
+}
+
+.col-main {
+  flex: 0 0 75%;
+  text-align: left;
+  min-width: 0;
+}
+
+.col-sub {
+  flex: 0 0 25%;
+  text-align: center;
+}
+
+/* YouTube・ニコニコ切り替えバー */
+.bookmark-tabs {
+  position: absolute;
+  left: -22px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tab {
+  width: 5px;
+  height: 16px;
+  border-radius: 0 3px 3px 0;
+  cursor: pointer;
+  transition: 0.2s;
+  opacity: 1 !important;
+}
+
+.tab-spacer {
+  width: 5px;
+  height: 16px;
+  visibility: hidden;
+}
+
+.tab-yt {
+  background: #ffbaba;
+}
+
+[data-mode="yt"] .tab-yt {
+  width: 9px;
+  background: #ff4d4d;
+}
+
+.tab-nn {
+  background: #ccc;
+}
+
+[data-mode="nn"] .tab-nn {
+  width: 9px;
+  background: #444;
+}
+
+.tab-spacer {
+  width: 5px;
+  height: 16px;
+}
+
+.info-nn {
+  display: none;
+}
+
+[data-mode="nn"] .info-yt {
+  display: none;
+}
+
+[data-mode="nn"] .info-nn {
+  display: block;
+}
+
+[data-mode="yt"] .info-yt {
+  display: block;
+}
+
+/* 曲名・詳細コンテナ */
+.title-info-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.table-col-value a {
+  text-decoration: none;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 16px;
+  transition: 0.2s;
+  display: inline;
+  width: max-content;
+  max-width: 100%;
+}
+
+.table-col-value a:hover {
+  color: #4a90e2;
+  text-decoration: underline;
+}
+
+/* リンクアイコン */
+.song-link .title-icon {
+  font-size: 11px;
+  color: #9f9f9f;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.song-link:hover .title-icon {
+  color: #4a90e2;
+}
+
+.sub-details {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* キー・補足 */
+.key-display-text {
+  font-weight: bold;
+}
+
+.octave-text {
+  font-size: 12px;
+  color: #4a90e2;
+}
+
+/* --- スマホ対応 --- */
+@media (max-width: 480px) {
+  .video-type-box {
+    gap: 18px;
+  }
+
+  .video-type-box label {
+    font-size: 14px;
+  }
+
+}

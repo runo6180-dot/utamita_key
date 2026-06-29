@@ -1,0 +1,165 @@
+/* --- セクション見出し --- */
+.section-header {
+    background: #2c3e50;
+    color: white;
+    padding: 8px 16px;
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+    margin: 24px 0 12px 0;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 項目カード --- */
+.item-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 14px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.2s;
+    border-left: 5px solid transparent;
+    text-decoration: none;
+    animation: fadeIn 0.3s ease-out;
+    cursor: pointer;
+    align-items: center;
+}
+
+.item-card:hover {
+    background: #fafafa;
+    border-left: 5px solid #4a90e2;
+    transform: translateX(3px);
+}
+
+.flex-truncate-container {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+
+.name-link {
+    flex: 1;
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 17px;
+    margin-right: 10px;
+}
+
+/* ハンドル */
+.singer-handle {
+  font-size: 12px;
+  color: #8899a6;
+  font-weight: 400;
+  margin-left: 4px; 
+}
+
+/* 楽曲数カウント */
+.song-count {
+    font-size: 12px;
+    font-weight: 500;
+    color: #888;
+    background: none;
+    padding: 0;
+    letter-spacing: 0.5px;
+    margin-left: 6px;
+}
+
+/* 項目カード右側 */
+.name-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.name-count {
+    font-size: 12px;
+    font-weight: 500;
+    color: #888;
+    background: none;
+    padding: 0;
+    letter-spacing: 0.5px;
+}
+
+.arrow {
+    color: #4a90e2;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* プレイリストボタン */
+.playlist-links {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    flex: 0 0 84px;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.pl-btn {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 0;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: center;
+    width: 40px;
+    display: block;
+}
+
+.btn-normal {
+    background: #e3f2fd;
+    color: #1976d2;
+    border: 1px solid #bbdefb;
+}
+
+.btn-short {
+    background: #feeefd;
+    color: #f564ee;
+    border: 1px solid #fad4f8;
+}
+
+.btn-placeholder {
+    width: 40px;
+}
+
+/* --- インデックスバー（あかさたな） --- */
+#index-bar {
+    position: fixed;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    padding: 10px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.index-item {
+    font-size: 11px;
+    font-weight: 800;
+    color: #4a90e2;
+    cursor: pointer;
+    text-align: center;
+    padding: 6px 0;
+}
+
+@media (min-width: 1024px) {
+    #index-bar {
+        right: calc(50% - 330px);
+    }
+}

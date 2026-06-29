@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歌い手別</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/basic_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<script src="js/menu.js"></script>
+<body>
+
+<div class="page-shell">
+    <div class="title-area">
+    <button class="help-trigger-btn" id="openHelpBtn">
+      <i class="fa-regular fa-circle-question"></i>
+    </button>
+    <h1 class="page-title">歌い手別</h1>
+  </div>
+
+  <div class="help-modal-overlay" id="helpModalOverlay">
+    <div class="help-modal" id="helpModal">
+      <div class="help-modal-header">
+        <h3 class="help-modal-title">使い方・注意事項</h3>
+        <button class="help-modal-close" id="closeHelpBtn">×</button>
+      </div>
+      <div class="help-modal-body">
+        <p>・歌い手ごとのキー一覧です。</p>
+        <p>・曲名をクリックすると、動画ページが開きます。</p>
+        <p>・左のバーでYouTubeとニコニコの切り替えができます。</p>
+        <p>・個人で検索している場合、<font color="#4a90e2">備考</font>は個人単位で表示されます。</p>
+      </div>
+    </div>
+  </div>
+  
+  <a href="utaite_list.html" style="display:inline-block; margin-bottom:15px; color:#4a90e2; text-decoration:none; font-weight:600;">← 目次に戻る</a>
+
+  <div id="resultArea">
+    <div class="loading-msg">読み込み中...</div>
+  </div>
+</div>
+
+<script src="js/ut_script.js"></script>
+</body>
+</html>

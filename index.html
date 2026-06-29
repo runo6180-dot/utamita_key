@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歌ってみたまとめ - ホーム</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/common.css">
+  <style>
+    /* 追加スタイル */
+    .menu-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+      padding-bottom: 40px;
+    }
+
+    .menu-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.2s;
+      border-left: 5px solid transparent; 
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .menu-card:hover {
+      background: #fafafa;
+      transform: translateX(3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      border-left: 5px solid #4a90e2; 
+    }
+
+    .menu-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .menu-desc {
+      font-size: 13px;
+      color: #7a7a7a;
+      font-weight: 500;
+    }
+
+    .menu-arrow {
+      color: #4a90e2;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .footer-info {
+      text-align: center;
+      margin-top: 20px;
+      color: #aaa;
+      font-size: 12px;
+      padding-bottom: 30px;
+    }
+  </style>
+</head>
+<script src="js/menu.js"></script>
+<body>
+
+<div class="page-shell">
+  <h1 class="page-title" style="margin-top: 50px;">歌ってみたまとめ</h1>
+  <div class="menu-container">
+    
+    <div class="menu-card" style="display: flex; flex-direction: column; align-items: stretch; gap: 12px;">
+      <div class="menu-content">
+        <span class="menu-title">楽曲から</span>
+        <span class="menu-desc">楽曲別にキー情報を見たいときに！</span>
+      </div>
+      
+      <div style="display: flex; gap: 8px; margin-top: 4px;">
+        <a href="song_list.html" style="flex: 1; text-decoration: none; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; text-align: center; color: #2c3e50; font-size: 14px; font-weight: 600; transition: 0.2s;" onmouseover="this.style.background='#edf2f7'; this.style.color='#4a90e2';" onmouseout="this.style.background='#f8fafc'; this.style.color='#2c3e50';">
+          楽曲一覧
+        </a>
+        <a href="composer_list.html" style="flex: 1; text-decoration: none; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; text-align: center; color: #2c3e50; font-size: 14px; font-weight: 600; transition: 0.2s;" onmouseover="this.style.background='#edf2f7'; this.style.color='#4a90e2';" onmouseout="this.style.background='#f8fafc'; this.style.color='#2c3e50';">
+          作曲者・歌手一覧
+        </a>
+      </div>
+    </div>
+
+    <a href="utaite_list.html" class="menu-card">
+      <div class="menu-content">
+        <span class="menu-title">歌い手一覧</span>
+        <span class="menu-desc">歌い手さんごとのキーを見たいときに！(コラボ含)</span>
+      </div>
+      <div class="menu-arrow">›</div>
+    </a>
+
+    <a href="channel_key.html" class="menu-card">
+      <div class="menu-content">
+        <span class="menu-title">チャンネルURLから</span>
+        <span class="menu-desc">グループチャンネルのキーを見たいときに！</span>
+      </div>
+      <div class="menu-arrow">›</div>
+    </a>
+
+    <a href="video_key.html" class="menu-card">
+      <div class="menu-content">
+        <span class="menu-title">動画URLから</span>
+        <span class="menu-desc">特定の動画のキーを見たいときに！(ネタ動画含)</span>
+      </div>
+      <div class="menu-arrow">›</div>
+    </a>
+
+    <a href="search.html" class="menu-card">
+      <div class="menu-content">
+        <span class="menu-title">歌ってみたを検索</span>
+        <span class="menu-desc">好きな曲の歌ってみたを探したいときに！(キー情報無)</span>
+      </div>
+      <div class="menu-arrow">›</div>
+    </a>
+
+    <a href="precautions.html" class="menu-card">
+      <div class="menu-content">
+        <span class="menu-title">注意事項</span>
+      </div>
+      <div class="menu-arrow">›</div>
+    </a>
+
+  </div>
+
+  <div class="footer-info">
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* --- 画面切り替えタブの追加スタイル --- */
+.mode-tab-container {
+  display: flex;
+  background-color: #e2e8f0;
+  border-radius: 8px;
+  padding: 4px;
+  margin: 0 0 15px 0;
+  gap: 4px;
+}
+
+.mode-tab-btn {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b5563;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.mode-tab-btn.active {
+  background-color: #ffffff;
+  color: #2c3e50;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ===================================================
+   💡 個人別キー表示（mode=key）専用追加スタイル
+   =================================================== */
+
+/* キーごとに分ける白いカードボックス */
+.key-card-block {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+/* カード内のキーヘッダー（左右両端に割り振る） */
+.key-group-title {
+  display: flex !important;
+  justify-content: space-between !important; /* キーを左、本数を完全に右端へ */
+  align-items: center !important;           /* 上下中央をきれいに揃える */
+  margin-top: 0;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+/* キーの数字（例：±0, -3）を大きくする設定 */
+.key-main-text {
+  font-size: 22px;       
+  font-weight: bold;     
+  color: #2c3e50;        
+  line-height: 1;
+}
+
+/* トップの「●本」配置コンテナ */
+.key-group-badges-top {
+  display: flex;
+  align-items: center;
+}
+
+/* 💡 【新設】「●本」用の背景なし・すっきりテキストデザイン */
+.key-count-text-top {
+  font-size: 14px;
+  font-weight: bold;
+  color: #2c3e50; /* 悪目立ちしない落ち着いたグレー */
+  padding-right: 4px;
+}
+
+/* 備考ラベルと「●人」バッジを横一列の左右両端に分けるコンテナ */
+.key-note-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+/* 備考ラベル（例：基準・備考なし）のデザイン */
+.key-note-text {
+  font-size: 14px;       
+  font-weight: bold;
+  color: #7a7a7a;
+}
+
+/* 💡 備考用の「●人」専用の楕円形バッジ */
+.key-badge-item-person {
+  display: inline-flex;     /* 内側の文字の上下左右中央揃えを有効に */
+  align-items: center;      
+  justify-content: center;   
+  
+  padding: 3px 12px;        /* 左右にゆとりを持たせて綺麗な楕円に */
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 20px;       /* 楕円形にする丸み */
+  background-color: #f3f4f6; /* 落ち着いたライトグレー */
+  color: #4b5563;            /* 濃いグレーの文字色 */
+  text-align: center;
+  min-width: 55px;          /* 文字数が変わっても潰れない最小横幅 */
+}
+
+/* 2つ目以降の備考が下に並ぶときの区切り線（点線） */
+.key-note-divider {
+  margin: 14px 0 10px 0;
+  border-top: 1px dashed #e2e8f0;
+}
+
+/* カプセルボタンを敷き詰めるコンテナ */
+.singer-flex-container {
+  display: flex;
+  flex-wrap: wrap; /* 画面端で自動的に折り返す */
+  gap: 8px 10px;   /* 上下8px、左右10pxのきれいな隙間 */
+}
+
+/* 歌い手さんのカプセル型ボタンリンク */
+.singer-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background-color: #f8f9fa; 
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;       
+  color: #3182ce;            
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  box-sizing: border-box;
+  white-space: normal;
+  word-break: break-word; 
+  transition: all 0.2s ease;
+}
+
+/* ↗ アイコン (FontAwesome) */
+.singer-badge-btn i {
+  font-size: 9px;
+  color: #a0aec0;
+  margin-left: 6px;
+  flex-shrink: 0; 
+}
+
+/* タップ・ホバー時のエフェクト */
+.singer-badge-btn:hover {
+  background-color: #ebf8ff;
+  border-color: #3182ce;
+  color: #2b6cb0;
+}
+.singer-badge-btn:hover i {
+  color: #3182ce;
+}

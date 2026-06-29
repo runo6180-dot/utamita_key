@@ -1,0 +1,181 @@
+/* 詳細検索開閉ボタンの配置調整 */
+.advanced-trigger-container {
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+/* 開閉ボタン自体のスタイル */
+.toggle-btn {
+  background: #f4f4f6;
+  border: 1px solid #dcdce0;
+  color: #333;
+  padding: 8px 12px;
+  margin-top: 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background: #eaeaea;
+}
+
+/* 開閉するパネルの中身 */
+.advanced-panel {
+  border: 1px solid #dcdce0;
+  background: #ffffff;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 0; /* 🌟 0にして余白計算をボタン側に任せる */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.panel-inner {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* アコーディオン内の入力グループ */
+.advanced-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+
+.advanced-input-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.advanced-field {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  font-size: 13px;
+  box-sizing: border-box;
+  color: #333;
+}
+
+/* フォーカス時のスタイルもスッキリ書けます */
+.advanced-field:focus {
+  border-color: #4a90e2;
+  outline: none;
+}
+
+/* 日付範囲（横並び） */
+.date-range-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-range-box input[type="date"] {
+  padding: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #333;
+  background: #fff;
+}
+
+.date-separator {
+  color: #718096;
+  font-size: 13px;
+}
+
+/* アコーディオン内の一番下の余白・境界線 */
+.panel-inner .search-options {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+  display: flex;
+  gap: 15px;
+  justify-content: flex-start;
+}
+
+/* 矢印アイコン */
+.arrow-icon {
+  font-size: 10px;
+  color: #718096;
+}
+
+/* 統計情報 */
+.video-info-box {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+}
+
+.sub-details-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #888;
+}
+
+.sub-details-container .sub-details {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  margin-right: 5px;
+  margin-top: 0;
+}
+
+.sub-details-right {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  width: auto;
+  justify-content: flex-end;
+}
+
+.stat-item i {
+  width: 16px;
+  text-align: center;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.stat-value {
+  flex: 1;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- スマホ対応 --- */
+@media (max-width: 480px) {
+
+  .card-block {
+    padding: 15px;
+  }
+
+  .sub-details-right {
+    gap: 8px;
+  }
+}

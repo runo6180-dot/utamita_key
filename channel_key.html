@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>チャンネル別</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/basic_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<script src="js/menu.js"></script>
+<body>
+
+<div class="page-shell">
+  <div class="title-area">
+    <button class="help-trigger-btn" id="openHelpBtn">
+      <i class="fa-regular fa-circle-question"></i>
+    </button>
+      <h1 class="page-title">チャンネル別</h1>
+  </div>
+
+  <div class="help-modal-overlay" id="helpModalOverlay">
+    <div class="help-modal" id="helpModal">
+      <div class="help-modal-header">
+        <h3 class="help-modal-title">使い方・注意事項</h3>
+        <button class="help-modal-close" id="closeHelpBtn">×</button>
+      </div>
+      <div class="help-modal-body">
+        <p><strong>対応URLなど</strong></p>
+        <p>・Youtubeチャンネルページ</p>
+        <p>・ニコニコユーザーページ</p>
+        <p>・Youtube動画ページ(投稿者で検索)</p>
+        <p>・Youtubeハンドル・UCからはじまるID</p>
+        <p>・ニコニコID</p>
+        <p><strong>補足</strong></p>
+        <p>・/videosやsi=などのパラメータ付きURLにも対応しています。</p>
+        <p>・グループやユニットのチャンネル以外は歌い手別の方がおすすめです。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-box">
+    <input id="ytInput" class="search-field" type="text" placeholder="チャンネルページURLを入力…">
+    
+    <button id="SearchBtn" class="search-btn">検索</button>
+  </div>
+
+
+  <div id="resultArea"></div>
+</div>
+
+<script src="js/ch_script.js"></script>
+</body>
+</html>

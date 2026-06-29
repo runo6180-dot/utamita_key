@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>動画検索</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/basic_style.css">
+  <link rel="stylesheet" href="css/seach_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<script src="js/menu.js"></script>
+
+<body>
+
+  <div class="page-shell">
+    <div class="title-area">
+      <button class="help-trigger-btn" id="openHelpBtn">
+        <i class="fa-regular fa-circle-question"></i>
+      </button>
+      <h1 class="page-title">動画検索</h1>
+    </div>
+
+    <div class="help-modal-overlay" id="helpModalOverlay">
+      <div class="help-modal" id="helpModal">
+        <div class="help-modal-header">
+          <h3 class="help-modal-title">使い方・注意事項</h3>
+          <button class="help-modal-close" id="closeHelpBtn">×</button>
+        </div>
+        <div class="help-modal-body">
+          <p>・600超えるYouTubeチャンネルの投稿動画(毎朝更新)から検索できます。</p>
+          <p>・動画情報は検索時に取得しています。</p>
+          <p>・横動画とショートは動画時間で分類しているため、混ざっていることがあります。</p>
+          <p>・8分以上の動画は基本表示されません。</p>
+          <p><strong>概要欄を含める</strong></p>
+          <p>・概要欄のみでの検索はできません。</p>
+          <p>・他の要素で検索に引っかかった動画の概要欄からワードを探し、見つかったものが表示されます。</p>
+          <p>・YouTube・ニコニコの動画URLは、動画IDで検索されます。(パラメータ付〇)。</p>
+          <p>・複数単語やURLが入力された場合、どれか一つでも概要欄から見つかれば表示されます。</p>
+          <p>・曲名被りなどで上手く絞れない時、本家動画URLを入れて検索してみてください。</p>
+          <p><strong>チャンネル指定</strong></p>
+          <p>・YouTubwチャンネルで絞ることができます。(複数可)</p>
+          <p>・チャンネルページURL(パラーメータ付〇)、UC～、ハンドルに対応しています。</p>
+          <p><strong>投稿日</strong></p>
+          <p>・投稿日の期間指定ができます。</p>
+          <p>・～日まで、～日からにも対応しています。</p>
+          <p><strong>完全一致</strong></p>
+          <p>・一単語として検索されます。</p>
+          <p>・スペースが含まれた曲名で上手く絞れなかった時に、チェックをいれてみてください。</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="input-box">
+      <input type="text" id="searchInput" class="search-field" placeholder="曲名などを入力...">
+
+      <div class="advanced-trigger-container">
+        <button type="button" id="toggleAdvancedBtn" class="toggle-btn">
+          詳細検索・絞り込み <span class="arrow-icon">▼</span>
+        </button>
+      </div>
+
+      <div id="advancedSearchMenu" class="advanced-panel" style="display: none;">
+        <div class="panel-inner">
+
+          <div class="advanced-input-group">
+            <label for="descSearchInput">概要欄を含めて検索（本家動画URLなど）</label>
+            <input type="text" id="descSearchInput" class="advanced-field" placeholder="YouTube動画URLやキーワードを入力...">
+          </div>
+
+          <div class="advanced-input-group">
+            <label for="channelIdInput">チャンネル指定</label>
+            <input type="text" id="channelIdInput" class="advanced-field" placeholder="YouTubeチャンネルのURLやIDを入力...">
+          </div>
+
+          <div class="advanced-input-group">
+            <label>投稿日（期間）</label>
+            <div class="date-range-box">
+              <input type="date" id="startDateInput">
+              <span class="date-separator">〜</span>
+              <input type="date" id="endDateInput">
+            </div>
+          </div>
+
+          <div class="search-options">
+            <label><input type="checkbox" id="exactCheck"> 完全一致</label>
+          </div>
+
+        </div>
+      </div>
+
+      <button onclick="mainSearch()" class="search-btn">検索</button>
+    </div>
+
+    <div id="resultArea"></div>
+  </div>
+
+  <script src="js/se_script.js"></script>
+</body>
+
+</html>

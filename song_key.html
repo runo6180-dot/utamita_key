@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>楽曲別</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/basic_style.css">
+  <link rel="stylesheet" href="css/song_key.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<script src="js/menu.js"></script>
+
+<body>
+
+  <div class="page-shell">
+    <div class="title-area">
+      <button class="help-trigger-btn" id="openHelpBtn">
+        <i class="fa-regular fa-circle-question"></i>
+      </button>
+      <h1 class="page-title">楽曲別</h1>
+    </div>
+
+    <div class="help-modal-overlay" id="helpModalOverlay">
+      <div class="help-modal" id="helpModal">
+        <div class="help-modal-header">
+          <h3 class="help-modal-title">使い方・注意事項</h3>
+          <button class="help-modal-close" id="closeHelpBtn">×</button>
+        </div>
+        <div class="help-modal-body">
+          <p>・楽曲ごとのキー一覧です。</p>
+          <p>・タイトルをクリックすると、動画ページが開きます。</p>
+          <p>・左のバーでYouTubeとニコニコの切り替えができます。</p>
+
+          <p><strong>歌い手名表示モード</strong></p>
+          <p>・タイトルが歌い手名になります。</p>
+
+          <p><strong>キーごとに表示モード</strong></p></p>
+          <p>・キーごとに歌い手名が表示されます。</p>
+          <p>・備考を他より細かく分けて表示します。</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div style="width: 100%; display: block;">
+      <a href="javascript:history.back();" id="backLink"
+        style="display:inline-block; margin-bottom:15px; color:#4a90e2; text-decoration:none; font-weight:600;">←
+        目次に戻る</a>
+    </div>
+
+    <div class="mode-tab-container">
+      <button class="mode-tab-btn active" data-target-mode="normal">タイトル</button>
+      <button class="mode-tab-btn" data-target-mode="singer">歌い手名</button>
+      <button class="mode-tab-btn" data-target-mode="key">キーごと</button>
+    </div>
+
+    <div id="resultArea">
+      <div class="loading-msg">読み込み中…</div>
+    </div>
+  </div>
+
+  <script src="js/so_script.js"></script>
+</body>
+
+</html>

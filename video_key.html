@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>動画別</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/basic_style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .result-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      margin-top: 25px;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .result-row {
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .result-row:last-child {
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .result-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #7a7a7a;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .result-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: #2c3e50;
+      line-height: 1.4;
+      word-break: break-all;
+    }
+
+    .highlight-key {
+      font-size: 24px;
+      display: block;
+    }
+
+    .key-octave-text {
+      font-size: 18px;
+      margin-left: 6px;
+    }
+  </style>
+  <script src="js/menu.js"></script>
+</head>
+
+<body>
+
+  <div class="page-shell">
+    <div class="title-area">
+      <button class="help-trigger-btn" id="openHelpBtn">
+        <i class="fa-regular fa-circle-question"></i>
+      </button>
+      <h1 class="page-title">動画別</h1>
+    </div>
+
+    <div class="help-modal-overlay" id="helpModalOverlay">
+      <div class="help-modal" id="helpModal">
+        <div class="help-modal-header">
+          <h3 class="help-modal-title">使い方・注意事項</h3>
+          <button class="help-modal-close" id="closeHelpBtn">×</button>
+        </div>
+        <div class="help-modal-body">
+          <p><strong>対応URLなど</strong></p>
+          <p>・YouTube動画URL</p>
+          <p>・YouTube動画ID</p>
+          <p>・ニコニコ動画URL</p>
+          <p>・ニコニコ動画ID</p>
+          <p><strong>補足</strong></p>
+          <p>・si=などのパラメーター付きURLにも対応しています。</p>
+          <p>・ネタ動画・限定公開の動画以外は他ページがおすすめです。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-box">
+      <input id="ytInput" class="search-field" type="text" placeholder="YouTube・ニコニコの動画URLを入力…">
+      <button id="searchBtn" class="search-btn">検索</button>
+    </div>
+
+    <div id="resultArea"></div>
+  </div>
+
+  <script src="js/v_script.js"></script>
+</body>
+
+</html>
