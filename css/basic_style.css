@@ -272,8 +272,12 @@
   font-weight: bold;
 }
 
+.key-num{
+  font-size: 17px;
+}
+
 .octave-text {
-  font-size: 12px;
+  font-size: 11px;
   color: #4a90e2;
 }
 

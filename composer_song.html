@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="css/list.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<script src="js/menu.js"></script>
+<script src="js/common.js"></script>
+<script src="js/list.js"></script>
 
 <body>
 
@@ -46,169 +47,42 @@
     // 💡 作曲者用に作成した、新しいGASのウェブアプリURLをここに貼り付けてください
     const GAS_URL = "https://script.google.com/macros/s/AKfycbznfY4opmTLKKKlV4NaUdC7C0eLFkZNSN2pBYZuvntHKsPV5uE8DwlvA_FU6rzJ_Fk/exec";
 
-    window.onload = () => {
-      // URLのパラメータから作曲者名（?composer=xxx）を取得
+    window.addEventListener("DOMContentLoaded", () => {
       const urlParams = new URLSearchParams(window.location.search);
-      const composer = urlParams.get('composer');
+      const composer = urlParams.get("composer");
 
       if (composer) {
-        // 画面のタイトルを作曲者名に変更（例：DECO*27 の楽曲一覧）
-        document.getElementById('page-title').innerText = `${composer} の楽曲一覧`;
+        document.getElementById("page-title").innerText = `${composer} の楽曲一覧`;
         fetchSongs(composer);
       } else {
-        document.getElementById('loading').innerHTML = `<span class='no-data-box'>作曲者が指定されていません</span>`;
+        showNoData(document.getElementById("loading"), "作曲者が指定されていません");
       }
-      const helpOverlay = document.getElementById('helpModalOverlay');
-      const openHelpBtn = document.getElementById('openHelpBtn');
-      const closeHelpBtn = document.getElementById('closeHelpBtn');
-      const helpModal = document.getElementById('helpModal');
-      const pageShell = document.querySelector('.page-shell');
-
-      function positionHelpModal() {
-        const rect = pageShell.getBoundingClientRect();
-        helpModal.style.left = `${rect.left + rect.width / 2}px`;
-      }
-
-      if (openHelpBtn && helpOverlay && closeHelpBtn) {
-        openHelpBtn.onclick = (e) => {
-          e.preventDefault();
-          positionHelpModal();
-          helpOverlay.style.display = 'block';
-        };
-        closeHelpBtn.onclick = (e) => {
-          e.preventDefault();
-          helpOverlay.style.display = 'none';
-        };
-        helpOverlay.onclick = (e) => {
-          if (e.target === helpOverlay) {
-            helpOverlay.style.display = 'none';
-          }
-        };
-        window.addEventListener('resize', positionHelpModal);
-      }
-    };
+    });
 
     // スプレッドシートから、指定した作曲者の曲だけを取得
     async function fetchSongs(composer) {
+      const loadingElement = document.getElementById("loading");
+
+      loadingElement.style.display = "block";
+      showLoading(loadingElement, MESSAGE.LOADING_DATA);
+
       try {
-        // URLパラメータに「?composer=作曲者名」をつけてGASにリクエスト
         const response = await fetch(`${GAS_URL}?composer=${encodeURIComponent(composer)}`);
         const songList = await response.json();
-        renderIndex(songList);
+
+        renderSongPage(songList);
       } catch (e) {
         console.error("Fetch Error:", e);
-        
-        // エラーが発生した対象の要素をその場で直接取得して操作する
-        const loadingElement = document.getElementById('loading');
-        if (loadingElement) {
-          // loading-msg クラスを完全に消去し、指定のエラーボックス構造で上書き
-          loadingElement.className = "";
-          loadingElement.innerHTML = `
-            <div class="error-msg-box">
-              <p class="error-text">データの取得に失敗しました。一時的な通信エラーの可能性があります。</p>
-              <span class="retry-btn" id="retrySearchBtn">再試行</span>
-            </div>
-          `;
 
-          // もう一度検索ボタンが押されたら、ページをリロードして安全に再試行する
-          const retrySearchBtn = document.getElementById('retrySearchBtn');
-          if (retrySearchBtn) {
-            retrySearchBtn.onclick = () => {
-              window.location.reload();
-            };
-          }
-        }
+        loadingElement.className = "";
+        showError(
+          loadingElement,
+          MESSAGE.NETWORK_ERROR,
+          () => fetchSongs(composer)
+        );
       }
     }
 
-    // 楽曲リストの生成
-    function renderIndex(songList) {
-      const listContent = document.getElementById('list-content');
-      document.getElementById('loading').style.display = 'none';
-
-      if (songList.length === 0) {
-        listContent.innerHTML = `<div class="no-data-box">登録されている曲がありません</div>`;
-        return;
-      }
-
-      let currentSection = "";
-      let html = "";
-
-      songList.forEach(song => {
-        const firstChar = getSingleChar(song.ruby).toUpperCase();
-        if (firstChar !== currentSection) {
-          currentSection = firstChar;
-          html += `<div class="section-header" id="sec-${currentSection}">${currentSection}</div>`;
-        }
-
-        const countDisplay = song.count ? `<span class="song-count">(${song.count})</span>` : "";
-
-        html += `
-        <div class="item-card" onclick="location.href='song_key.html?song=${encodeURIComponent(song.name)}'">
-          <div class="name-link" title="${song.name}">
-            ${song.name}${countDisplay}
-          </div>
-          <div class="playlist-links" onclick="event.stopPropagation();"> 
-            ${song.playlist ? `<a href="${song.playlist}" target="_blank" class="pl-btn btn-normal">横</a>` : '<div class="btn-placeholder"></div>'}
-            ${song.shortPlaylist ? `<a href="${song.shortPlaylist}" target="_blank" class="pl-btn btn-short">ショ</a>` : '<div class="btn-placeholder"></div>'}
-          </div>
-        </div>
-      `;
-      });
-      listContent.innerHTML = html;
-      createIndexBar();
-    }
-
-    // インデックスバーの構築
-    function createIndexBar() {
-      const indexBar = document.getElementById('index-bar');
-      const navRows = ["A-Z", "あ", "か", "さ", "た", "な", "は", "ま", "や", "ら", "わ", "#"];
-
-      indexBar.innerHTML = "";
-      navRows.forEach(row => {
-        const item = document.createElement('div');
-        item.className = 'index-item';
-        item.innerText = row;
-        item.onclick = (e) => {
-          e.preventDefault();
-          scrollToSection(row);
-        };
-        indexBar.appendChild(item);
-      });
-    }
-
-    function scrollToSection(row) {
-      const sections = document.querySelectorAll('.section-header');
-      let targetPattern;
-
-      if (row === "A-Z") targetPattern = /^[A-Z]$/;
-      else if (row === "あ") targetPattern = /[あ-お]/;
-      else if (row === "か") targetPattern = /[か-ご]/;
-      else if (row === "さ") targetPattern = /[さ-ぞ]/;
-      else if (row === "た") targetPattern = /[た-ど]/;
-      else if (row === "な") targetPattern = /[な-の]/;
-      else if (row === "は") targetPattern = /[は-ぼぽ]/;
-      else if (row === "ま") targetPattern = /[ま-も]/;
-      else if (row === "や") targetPattern = /[や-よ]/;
-      else if (row === "ら") targetPattern = /[ら-ろ]/;
-      else if (row === "わ") targetPattern = /[わをん]/;
-      else targetPattern = /#/;
-
-      for (let sec of sections) {
-        if (targetPattern.test(sec.innerText)) {
-          sec.scrollIntoView({ behavior: "smooth", block: "start" });
-          break;
-        }
-      }
-    }
-
-    function getSingleChar(ruby) {
-      if (!ruby) return "#";
-      const f = ruby.trim().charAt(0).toLowerCase();
-      if (/[a-z]/.test(f)) return f;
-      const char = f.normalize('NFD').charAt(0);
-      return char.match(/[ぁ-ん]/) ? char : "#";
-    }
   </script>
 </body>
 

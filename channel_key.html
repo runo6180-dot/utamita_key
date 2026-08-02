@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="css/basic_style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<script src="js/menu.js"></script>
 <body>
 
 <div class="page-shell">
@@ -41,15 +40,17 @@
   </div>
 
   <div class="input-box">
-    <input id="ytInput" class="search-field" type="text" placeholder="チャンネルページURLを入力…">
+    <input id="searchInput" class="search-field" type="text" placeholder="チャンネルページURLを入力…">
     
-    <button id="SearchBtn" class="search-btn">検索</button>
+    <button id="searchBtn" class="search-btn">検索</button>
   </div>
 
 
   <div id="resultArea"></div>
 </div>
 
+<script src="js/common.js"></script>
+<script src="js/resultCommon.js"></script>
 <script src="js/ch_script.js"></script>
 </body>
 </html>

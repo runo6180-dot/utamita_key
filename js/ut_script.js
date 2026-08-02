@@ -1,56 +1,47 @@
 const apiURL = "https://script.google.com/macros/s/AKfycbzIuj_cQvFUriQKPnkGTEt-3psDuXxNafnIisENbJAV_vaUuzZsVRARBV3kdkQURl42ng/exec";
 
-let allMatches = { normal: [], shorts: [] };
+let allResults = [];
 let currentDisplayType = 'normal';
 let singerName = "";
 
 // 歌い手読み込み
-window.onload = () => {
+document.addEventListener("DOMContentLoaded", () => {
   const searchString = window.location.search;
 
   if (searchString && searchString.includes('handle=')) {
-    // 💡【超確実化】?handle=rereazrs&u3nc_ の「&」を「__AND__」という安全な文字に置換してGASに送ります！
-    // これにより、GAS側が途中で文字を切り捨ててしまうバグを200%回避します。
     const safeQuery = searchString.replace('?', '&').replace(/&/g, '__AND__');
     fetchSingerData(safeQuery);
   } else {
     document.getElementById("resultArea").innerHTML = "<p class='no-data-box'>歌い手が指定されていません。</p>";
   }
-  const helpOverlay = document.getElementById('helpModalOverlay');
-  const openHelpBtn = document.getElementById('openHelpBtn');
-  const closeHelpBtn = document.getElementById('closeHelpBtn');
-  const helpModal = document.getElementById('helpModal');
-  const pageShell = document.querySelector('.page-shell');
 
-  function positionHelpModal() {
-    const rect = pageShell.getBoundingClientRect();
-    helpModal.style.left = `${rect.left + rect.width / 2}px`;
-  }
+  setupResultAreaEvents({
 
-  if (openHelpBtn && helpOverlay && closeHelpBtn) {
-    openHelpBtn.onclick = (e) => {
-      e.preventDefault();
-      positionHelpModal();
-      helpOverlay.style.display = 'block';
-    };
-    closeHelpBtn.onclick = (e) => {
-      e.preventDefault();
-      helpOverlay.style.display = 'none';
-    };
-    helpOverlay.onclick = (e) => {
-      if (e.target === helpOverlay) {
-        helpOverlay.style.display = 'none';
-      }
-    };
-    window.addEventListener('resize', positionHelpModal);
-  }
-};
+    onTypeChange(value) {
+      currentDisplayType = value;
+      renderResult();
+    },
 
-// スプレッドシート取得
+    onSortChange() {
+      renderResult();
+    },
+
+    onTabClick(tab) {
+      const row = tab.closest(".table-row");
+      if (!row) return;
+
+      const targetMode = tab.dataset.target; 
+      const id = row.dataset.id;
+
+      row.dataset.mode = targetMode;
+    }
+
+  });
+});
+
 // スプレッドシート取得
 async function fetchSingerData(safeQuery) {
   try {
-    // 💡 安全なクエリ（safeQuery）をそのままGASに渡します
     const response = await fetch(`${apiURL}?action=getDetails&queryString=${encodeURIComponent(safeQuery)}`);
 
     if (!response.ok) {
@@ -63,42 +54,36 @@ async function fetchSingerData(safeQuery) {
       throw new Error("GAS execution error");
     }
 
-    // データが1件以上あれば、正式な名前（A × B）をヘッダーにセット
     if (rawData.length > 0) {
       singerName = rawData[0].singerRealName;
     }
 
-    // GAS側から「データ空っぽだよ（isEmpty）」の目印が届いたら、仕分ける前に配列を完全に空にする
     if (rawData.length === 1 && rawData[0].isEmpty) {
       rawData = [];
     }
 
-    // 横動画とショートに仕分ける
-    allMatches.normal = rawData.filter(item => item.type === "normal");
-    allMatches.shorts = rawData.filter(item => item.type === "short" || item.type === "shorts");
+    rawData.forEach(item => {
+      item.displayMode = item.url ? "yt" : "nn";
+    });
+
+    allResults = rawData;
 
     currentDisplayType = 'normal';
     renderResult();
   } catch (e) {
     console.error("Fetch error:", e);
-    
+
     const resultArea = document.getElementById("resultArea");
     if (resultArea) {
-      // HTML構造はそのまま、onclickを外してidとカーソルスタイルを付与
-      resultArea.innerHTML = `
-        <div class="error-msg-box">
-          <p class="error-text">データの取得に失敗しました。一時的な通信エラーの可能性があります。</p>
-          <span class="retry-btn" id="retryFetchBtn">再試行</span>
-        </div>
-      `;
-      
-      // ボタンがクリックされたら、保持しているsafeQueryで再取得を実行
-      document.getElementById('retryFetchBtn').addEventListener('click', () => {
-        // 検索中の表示に戻す
-        resultArea.innerHTML = `<div class="loading-msg">検索中…</div>`;
-        // 再取得を実行
-        fetchSingerData(safeQuery);
-      });
+      showError(
+        resultArea,
+        MESSAGE.NETWORK_ERROR,
+        () => {
+
+          showLoading(resultArea, MESSAGE.LOADING_DATA);
+          fetchSingerData(safeQuery);
+        }
+      );
     }
   }
 }
@@ -109,58 +94,68 @@ function renderResult() {
   const sortSelect = document.getElementById("sortSelect");
   const sortVal = sortSelect ? sortSelect.value : 'furigana_asc';
 
-  let displayData = (currentDisplayType === 'normal') ? allMatches.normal : allMatches.shorts;
+  let displayData = allResults.filter(item => {
+    if (currentDisplayType === "normal") {
+      return item.type === "normal";
+    }
 
-  sortData(displayData, sortVal);
+    return item.type === "short" || item.type === "shorts";
+  });
+  sortData(displayData, sortVal, item => {
+    const row = document.querySelector(
+      `.table-row[data-id="${item.url || item.nnUrl}"]`
+    );
 
-  let html = `
-    <div class="channel-name-box">
-      <span class="channel-label">歌い手名</span>
-      <p class="channel-name">${singerName}</p>
-    </div>
-    <div class="filter-section">
-      <div class="filter-row">
-        <div class="video-type-box">
-          <label><input type="radio" name="videoType" value="normal" ${currentDisplayType === 'normal' ? 'checked' : ''}><span>横動画</span></label>
-          <label><input type="radio" name="videoType" value="shorts" ${currentDisplayType === 'shorts' ? 'checked' : ''}><span>ショート</span></label>
-        </div>
-        <div>
-          <select id="sortSelect">
-            <option value="furigana_asc" ${sortVal === 'furigana_asc' ? 'selected' : ''}>曲名順</option>
-            <option value="channel_asc" ${sortVal === 'channel_asc' ? 'selected' : ''}>チャンネル名順</option>
-            <option value="key_asc" ${sortVal === 'key_asc' ? 'selected' : ''}>キー順</option>
-            <option value="date_desc" ${sortVal === 'date_desc' ? 'selected' : ''}>新しい順</option>
-            <option value="date_asc" ${sortVal === 'date_asc' ? 'selected' : ''}>古い順</option>
+    const displayMode = row
+      ? row.dataset.mode
+      : (item.url ? "yt" : "nn");
 
-          </select>
-        </div>
-      </div>
-    </div>
-  `;
+    return {
+      channel: displayMode === "nn"
+        ? (item.nnSinger || item.channel)
+        : item.channel,
+
+      date: displayMode === "nn"
+        ? (item.nnDate || item.date)
+        : item.date
+    };
+  });
+
+  let html = createHeader("歌い手名", singerName);
+
+  html += createFilter({
+    currentType: currentDisplayType,
+    sortValue: sortVal,
+    sortOptions: [
+      { value: "furigana_asc", label: "曲名順" },
+      { value: "channel_asc", label: "チャンネル名順" },
+      { value: "key_asc", label: "キー順" },
+      { value: "date_desc", label: "新しい順" },
+      { value: "date_asc", label: "古い順" }
+    ]
+  });
 
   if (displayData.length === 0) {
-    html += `<p class='no-data-box'>このカテゴリの動画はありません。</p>`;
+    html += `<p class='no-data-box'>${MESSAGE.NO_CATEGORY}</p>`;
     resultArea.innerHTML = html;
-    bindEvents();
     return;
   }
 
-  html += `<div class="card-block"><div class="table-head"><div class="table-col col-main">曲名 / 投稿日・チャンネル名</div><div class="table-col col-sub">キー</div></div>`;
+  html += `
+    <div class="card-block">
+  `;
 
+  html += createTableHeader("曲名 / 投稿日・チャンネル名", "キー");
   displayData.forEach(item => {
     const hasYt = !!item.url;
     const hasNico = !!item.nnUrl;
 
-    const prevRow = document.querySelector(`.table-row[data-id="${item.url || item.nnUrl}"]`);
-    let currentMode = prevRow ? prevRow.getAttribute('data-mode') : (hasYt ? 'yt' : 'nn');
+    const displayMode = item.displayMode || (hasYt ? "yt" : "nn");
 
-    let keyDisplay = (item.key && item.key.trim() !== "") ? item.key : "±0";
-    if (item.note) {
-      keyDisplay += `<br><span class="octave-text">(${item.note})</span>`;
-    }
+    const keyDisplay = createKeyDisplay(item);
 
     html += `
-      <div class="table-row" data-mode="${currentMode}" data-id="${item.url || item.nnUrl}">
+      <div class="table-row" data-mode="${displayMode}" data-id="${item.url || item.nnUrl}">
         <div class="bookmark-tabs">
           ${hasYt
         ? `<div class="tab tab-yt" data-target="yt"></div>`
@@ -193,69 +188,4 @@ function renderResult() {
 
   html += `</div>`;
   resultArea.innerHTML = html;
-  bindEvents();
-}
-
-// 切り替え
-function bindEvents() {
-  document.querySelectorAll('input[name="videoType"]').forEach(el => el.addEventListener('change', e => { currentDisplayType = e.target.value; renderResult(); }));
-  document.getElementById("sortSelect")?.addEventListener('change', renderResult);
-
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', (e) => {
-      const row = e.target.closest('.table-row');
-      const targetMode = e.target.dataset.target;
-      row.setAttribute('data-mode', targetMode);
-    });
-  });
-}
-
-// ソート
-function sortData(data, sortVal) {
-  const [key, order] = sortVal.split('_');
-  const keyOrder = ["±0", "-1", "-2", "-3", "-4", "-5", "-6", "+6", "+5", "+4", "+3", "+2", "+1"];
-
-  data.sort((a, b) => {
-    let res = 0;
-    if (key === 'furigana') {
-      // 曲名順
-      res = (a.furigana || "").localeCompare(b.furigana || "", 'ja');
-    } else if (key === 'date') {
-      // 日付
-      const getActiveDate = (item) => {
-        const row = document.querySelector(`.table-row[data-id="${item.url || item.nnUrl}"]`);
-        const mode = row ? row.getAttribute('data-mode') : (item.url ? 'yt' : 'nn');
-        return new Date((mode === 'nn' ? item.nnDate : item.date) || 0);
-      };
-      res = getActiveDate(a) - getActiveDate(b);
-
-    } else if (key === 'channel') {
-      // チャンネル名
-      const getActiveChannel = (item) => {
-        const row = document.querySelector(`.table-row[data-id="${item.url || item.nnUrl}"]`);
-        const mode = row ? row.getAttribute('data-mode') : (item.url ? 'yt' : 'nn');
-        return (mode === 'nn' ? item.nnSinger : item.channel) || "";
-      };
-      res = getActiveChannel(a).localeCompare(getActiveChannel(b), 'ja');
-
-    } else if (key === 'key') {
-      // キー順
-      const idxA = keyOrder.indexOf(a.key || "±0");
-      const idxB = keyOrder.indexOf(b.key || "±0");
-      res = (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
-
-      if (res === 0) {
-        const getNotePriority = (note) => {
-          if (!note) return 0;
-          if (note === "※") return 1;
-          if (note.includes("サビ下")) return 2;
-          if (note.includes("オク上")) return 3;
-          if (note.includes("オク下")) return 4;
-          return 5;
-        };
-        res = getNotePriority(a.note) - getNotePriority(b.note);
-      }
-    }
-    return order === 'asc' ? res : -res;
-  });
 }

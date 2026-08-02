@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="css/list.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<script src="js/menu.js"></script>
+<script src="js/common.js"></script>
+<script src="js/list.js"></script>
 
 <body>
 
@@ -44,137 +45,35 @@
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbznfY4opmTLKKKlV4NaUdC7C0eLFkZNSN2pBYZuvntHKsPV5uE8DwlvA_FU6rzJ_Fk/exec";
 
-    window.onload = async () => {
+    window.addEventListener("DOMContentLoaded", () => {
+      loadComposerData();
+    });
+
+    async function loadComposerData() {
+      const loadingElement = document.getElementById("loading");
+      if (!loadingElement) return;
+
+      loadingElement.style.display = "block";
+      showLoading(loadingElement, MESSAGE.LOADING_DATA);
+
       try {
         const response = await fetch(GAS_URL);
         const composerList = await response.json();
-        renderComposers(composerList);
+
+        renderNamePage(
+          composerList,
+          createNameCard
+        );
       } catch (e) {
         console.error("Fetch Error:", e);
-        
-        // エラーが発生した対象の要素をその場で直接取得して操作する
-        const loadingElement = document.getElementById('loading');
-        if (loadingElement) {
-          // loading-msg クラスを完全に消去し、指定のエラーボックス構造で上書き
-          loadingElement.className = "";
-          loadingElement.innerHTML = `
-            <div class="error-msg-box">
-              <p class="error-text">データの取得に失敗しました。一時的な通信エラーの可能性があります。</p>
-              <span class="retry-btn" id="retrySearchBtn">再試行</span>
-            </div>
-          `;
 
-          // もう一度検索ボタンが押されたら、ページをリロードして安全に再試行する
-          const retrySearchBtn = document.getElementById('retrySearchBtn');
-          if (retrySearchBtn) {
-            retrySearchBtn.onclick = () => {
-              window.location.reload();
-            };
-          }
-        }
+        loadingElement.className = "";   // pulseアニメーション解除
+        showError(
+          loadingElement,
+          MESSAGE.NETWORK_ERROR,
+          loadComposerData
+        );
       }
-    };
-
-    const helpOverlay = document.getElementById('helpModalOverlay');
-    const openHelpBtn = document.getElementById('openHelpBtn');
-    const closeHelpBtn = document.getElementById('closeHelpBtn');
-    const helpModal = document.getElementById('helpModal');
-    const pageShell = document.querySelector('.page-shell');
-
-    function positionHelpModal() {
-      const rect = pageShell.getBoundingClientRect();
-      helpModal.style.left = `${rect.left + rect.width / 2}px`;
-    }
-
-    if (openHelpBtn && helpOverlay && closeHelpBtn) {
-      openHelpBtn.onclick = (e) => {
-        e.preventDefault();
-        positionHelpModal();
-        helpOverlay.style.display = 'block';
-      };
-      closeHelpBtn.onclick = (e) => {
-        e.preventDefault();
-        helpOverlay.style.display = 'none';
-      };
-      helpOverlay.onclick = (e) => {
-        if (e.target === helpOverlay) {
-          helpOverlay.style.display = 'none';
-        }
-      };
-      window.addEventListener('resize', positionHelpModal);
-    }
-
-    // リスト生成
-    function renderComposers(composerList) {
-      const listContent = document.getElementById('list-content');
-      document.getElementById('loading').style.display = 'none';
-
-      let html = "";
-      let currentSection = "";
-
-      composerList.forEach(composer => {
-        const firstChar = getSingleChar(composer.ruby);
-        if (firstChar !== currentSection) {
-          currentSection = firstChar;
-          html += `<div class="section-header" id="sec-${currentSection}">${currentSection}</div>`;
-        }
-
-        html += `
-        <div class="item-card" onclick="location.href='composer_song.html?composer=${encodeURIComponent(composer.name)}'">
-          <span class="name-link">${composer.name}</span>
-        <div class="name-meta">
-          <span class="name-count"> (${composer.count || 0})</span>
-          <div class="arrow">›</div>
-        </div>
-        </div>
-        `;
-      });
-      listContent.innerHTML = html;
-
-      createIndexBar();
-    }
-
-    // インデックスバー
-    function createIndexBar() {
-      const indexBar = document.getElementById('index-bar');
-      const kanaRows = ["あ", "か", "さ", "た", "な", "は", "ま", "や", "ら", "わ", "#"];
-
-      indexBar.innerHTML = "";
-      kanaRows.forEach(row => {
-        const item = document.createElement('div');
-        item.className = 'index-item';
-        item.innerText = row;
-        item.onclick = (e) => {
-          e.preventDefault();
-          scrollToRow(row);
-        };
-        indexBar.appendChild(item);
-      });
-    }
-
-    // スクロール
-    function scrollToRow(row) {
-      const rowMap = {
-        "あ": /[あ-お]/, "か": /[か-ご]/, "さ": /[さ-ぞ]/, "た": /[た-ど]/,
-        "な": /[な-の]/, "は": /[は-ぼぽ]/, "ま": /[ま-も]/, "や": /[や-よ]/,
-        "ら": /[ら-ろ]/, "わ": /[わをん]/, "#": /#/
-      };
-
-      const sections = document.querySelectorAll('.section-header');
-      for (let sec of sections) {
-        const char = sec.innerText;
-        if (rowMap[row].test(char)) {
-          sec.scrollIntoView({ behavior: "smooth", block: "start" });
-          break;
-        }
-      }
-    }
-
-    function getSingleChar(ruby) {
-      if (!ruby) return "#";
-      const f = ruby.trim().charAt(0);
-      const char = f.normalize('NFD').charAt(0);
-      return char.match(/[ぁ-ん]/) ? char : "#";
     }
   </script>
 </body>

@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<script src="js/menu.js"></script>
 
 <body>
 
@@ -93,12 +92,14 @@
         </div>
       </div>
 
-      <button onclick="mainSearch()" class="search-btn">検索</button>
+      <button id="searchBtn" class="search-btn">検索</button>
     </div>
 
     <div id="resultArea"></div>
   </div>
 
+  <script src="js/common.js"></script>
+  <script src="js/resultCommon.js"></script>
   <script src="js/se_script.js"></script>
 </body>
 

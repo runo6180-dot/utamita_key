@@ -113,6 +113,23 @@
   color: #718096;
 }
 
+/* 件数 */
+.table-head-count{
+  display: inline-flex;
+  align-items: center;      
+  justify-content: center;   
+  
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 20px; 
+  background-color: #f3f4f6;
+  color: #4b5563;
+  text-align: center;
+  min-width: 55px;
+}
+
+
 /* 統計情報 */
 .video-info-box {
   flex: 1;
