@@ -355,8 +355,9 @@ function renderKeyMode(resultArea) {
         if (base === "オク下※") return 7;
         if (base === "オク下") return 8;
         if (base === "2オク下") return 9;
-        if (base === "その他") return 10;
-        return 11;
+        if (base === "コーラス") return 10;
+        if (base === "その他") return 11;
+        return 12;
       };
 
       const dataA = parseNote(a);

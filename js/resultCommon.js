@@ -15,7 +15,8 @@ function getNotePriority(note) {
   if (note === "オク下※") return 6;
   if (note === "オク下") return 7;
   if (note === "2オク下") return 8;
-  if (note === "その他") return 9;
+  if (note === "コーラス") return 9;
+  if (note === "その他") return 10;
 
   return 10;
 }
